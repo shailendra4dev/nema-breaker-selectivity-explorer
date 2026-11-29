@@ -1,24 +1,92 @@
-# NEMA Breaker Selectivity Explorer - File Responsibility Guide
-
-This document provides a quick reference for the responsibility and usage of the files in the NEMA Breaker Selectivity Explorer project.
+# NEMA Breaker Selectivity Explorer
 
 ---
 
-# Root
+## Application Architecture
 
-- `.gitignore` - Defines project files and directories that Git should ignore and not commit to source control.
-- `LICENSE` - Defines the license under which the project source code can be used and distributed.
-- `README.md` - Provides the main project overview, setup instructions, architecture summary, and developer documentation.
+The NEMA Breaker Selectivity Explorer follows a layered, cloud-ready architecture that separates the React frontend, backend APIs, persistence and caching, infrastructure, CI/CD, and observability concerns.
 
----
+![NEMA Breaker Selectivity Explorer Architecture](./docs/architecture.png)
 
-# VS Code Configuration
+### Architecture Overview
 
-## `.vscode`
+1. **Users** access the NEMA Breaker Selectivity Explorer through the React web application over HTTPS.
 
-Contains workspace-specific Visual Studio Code configuration.
+2. **Frontend** is built using React 19 and TypeScript with Vite, Redux Toolkit, TanStack Query, React Router, React Hook Form, Zod, and Material UI.
 
-- `.vscode/launch.json` - Defines Visual Studio Code debugging configurations used to launch or attach debuggers to the application.
+3. **Amazon S3 and CloudFront** host and distribute Content Delivery Network (CDN).
+
+4. **Backend** runs as a Node.js and ExpressJS application and exposes both REST and GraphQL APIs.
+
+5. **REST API** provides conventional CRUD operations, while **GraphQL with Apollo Server** provides flexible query-based data access.
+
+6. **Prisma ORM** provides type-safe persistence and database access between the backend services and PostgreSQL.
+
+7. **Amazon RDS for PostgreSQL** provides the managed relational database used for persistent application data.
+
+8. **Amazon ElastiCache for Redis** provides managed caching for frequently accessed data and operations where caching can reduce database load.
+
+9. **AWS ECS Fargate** runs the containerized backend without requiring direct management of EC2 servers.
+
+10. **GitHub Actions** provides the CI/CD pipeline for build, test, lint, Docker image creation, and application deployment.
+
+11. **Terraform** manages AWS infrastructure as code, allowing infrastructure changes to be version controlled and reproduced across environments.
+
+12. **Pino, OpenTelemetry, CloudWatch, and error tracking** provide application logging, tracing, metrics, monitoring, alarms, and production error visibility.
+
+## Technology Stack and Usage
+
+This application uses a modern full-stack architecture designed to demonstrate enterprise development practices while keeping the NEMA Breaker Selectivity Explorer modular, maintainable, scalable, and production-ready.
+
+### Frontend
+
+- **React 19 + TypeScript** – React 19 is used to build reusable UI components and application screens, while TypeScript provides static typing for entities such as Breaker Families, Breakers, Selectivity Records, and Explorer data.
+- **Vite** – Vite provides the frontend development server and production build pipeline with fast startup, Hot Module Replacement (HMR), and optimized application bundles.
+- **Redux Toolkit** – Redux Toolkit manages application-level client state, such as Selectivity Explorer selections and recent lookup history that needs to be shared across components.
+- **TanStack Query** – TanStack Query manages server state by fetching, caching, refreshing, and synchronizing data retrieved from backend APIs.
+- **React Router** – React Router provides client-side navigation between application pages such as Breaker Families, Breakers, Selectivity Records, and the Selectivity Explorer.
+- **React Hook Form** – React Hook Form manages form state, submission, validation integration, and field-level errors for CRUD forms throughout the application.
+- **Zod** – Zod defines type-safe validation schemas that validate form input and help ensure data satisfies the application's expected structure before it is submitted.
+- **Material UI (MUI)** – Material UI provides reusable UI components, layouts, tables, dialogs, forms, navigation elements, and consistent styling across the frontend.
+
+### Backend
+
+- **Node.js (LTS)** – Node.js provides the server-side JavaScript runtime used to execute the backend API and application services.
+- **TypeScript** – TypeScript adds static typing to backend entities, request and response models, services, repositories, controllers, and other server-side application code.
+- **ExpressJS** – ExpressJS provides the HTTP server and middleware pipeline used to expose application endpoints and process incoming API requests.
+- **REST API** – REST endpoints provide conventional CRUD operations for application resources such as Breaker Families, Breakers, and Selectivity Records.
+- **GraphQL (Apollo Server)** – Apollo Server provides a GraphQL endpoint that allows clients to request precisely the fields and related data they need while demonstrating an alternative API approach alongside REST.
+- **Prisma ORM** – Prisma provides type-safe database access, schema modeling, migrations, relationships, and CRUD operations between the backend services and PostgreSQL database.
+- **Zod or class-validator** – Backend validation protects API boundaries by verifying incoming request payloads, parameters, and other user-supplied data before they reach the business and persistence layers.
+
+### Database and Caching
+
+- **PostgreSQL** – PostgreSQL acts as the primary relational database for persistent application data such as Breaker Families, Breakers, Selectivity Records, and their relationships.
+- **Redis** – Redis provides high-speed in-memory caching for frequently accessed or computationally reusable data, reducing unnecessary database work and improving API response times.
+
+### Security
+
+- **Helmet** – Helmet improves Express application security by automatically configuring HTTP response headers that help protect against common web vulnerabilities.
+- **Rate Limiting** – Rate limiting restricts the number of requests a client can make within a defined time window, helping protect APIs from abuse, accidental request floods, and denial-of-service attempts.
+- **Input Validation** – Input validation ensures request bodies, route parameters, query parameters, and form data meet the expected schema before being processed or stored.
+
+### DevOps and Infrastructure
+
+- **Docker** – Docker packages the frontend, backend, and supporting services into reproducible containers so the application behaves consistently across development, testing, and deployment environments.
+- **GitHub Actions** – GitHub Actions automates CI/CD workflows such as dependency installation, linting, type checking, testing, application builds, container image creation, and deployment.
+- **Terraform** – Terraform defines AWS infrastructure as code so cloud resources can be created, reviewed, versioned, and reproduced consistently across environments.
+- **AWS ECS Fargate** – AWS ECS Fargate runs the containerized backend without requiring the application team to provision or manage the underlying EC2 servers.
+- **Amazon RDS for PostgreSQL** – Amazon RDS provides a managed PostgreSQL environment for production application data while AWS handles infrastructure tasks such as backups, maintenance, and database availability.
+- **Amazon ElastiCache for Redis** – Amazon ElastiCache provides a managed Redis service for production caching without requiring the application to operate its own Redis infrastructure.
+- **AWS CloudFront + S3** – Amazon S3 hosts the built frontend static files, while CloudFront distributes those files through a Content Delivery Network (CDN) for faster and more efficient delivery to users.
+- **CloudWatch** – Amazon CloudWatch collects application and AWS infrastructure logs and metrics so the deployed environment can be monitored and operational problems can be investigated.
+
+### Observability
+
+- **Pino Structured Logging** – Pino produces fast, structured JSON logs containing useful application and request context, making backend activity easier to search, analyze, and correlate.
+- **OpenTelemetry** – OpenTelemetry instruments application operations and distributed requests so traces, metrics, and related telemetry can be correlated across application components.
+- **AWS CloudWatch** – CloudWatch centralizes operational logs and metrics from the application and AWS services and provides dashboards, monitoring, and alarms for production workloads.
+- **Error Tracking** – Error tracking captures unhandled application failures together with useful diagnostic context so production errors can be identified, investigated, and resolved more efficiently.
 
 ---
 
