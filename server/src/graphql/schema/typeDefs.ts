@@ -15,8 +15,6 @@ export const typeDefs = `#graphql
     catalogNumber: String!
     ampereRating: Int!
     poles: Int!
-    voltageRating: Int!
-    interruptingRatingKa: Int!
     status: String!
     createdAt: String!
     updatedAt: String!

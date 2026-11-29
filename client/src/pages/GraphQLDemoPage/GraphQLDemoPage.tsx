@@ -142,15 +142,6 @@ export function GraphQLDemoPage() {
                   Poles: {breaker.poles}
                 </Typography>
 
-                <Typography variant="body2">
-                  Voltage Rating: {breaker.voltageRating} V
-                </Typography>
-
-                <Typography variant="body2">
-                  Interrupting Rating:{" "}
-                  {breaker.interruptingRatingKa} kA
-                </Typography>
-
                 <Typography
                   variant="body2"
                   color="text.secondary"

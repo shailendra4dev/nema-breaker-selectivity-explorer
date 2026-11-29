@@ -8,8 +8,6 @@ export const GET_BREAKERS = gql`
       catalogNumber
       ampereRating
       poles
-      voltageRating
-      interruptingRatingKa
       status
 
       family {

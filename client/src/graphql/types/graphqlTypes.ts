@@ -16,8 +16,6 @@ export interface GraphQLBreaker {
   catalogNumber: string;
   ampereRating: number;
   poles: number;
-  voltageRating: number;
-  interruptingRatingKa: number;
   status: string;
 
   family: GraphQLBreakerFamilySummary | null;
