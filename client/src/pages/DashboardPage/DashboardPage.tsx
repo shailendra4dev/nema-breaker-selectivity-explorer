@@ -66,6 +66,13 @@ const dashboardCards: DashboardCard[] = [
     actionLabel: 'View demo',
     icon: TableChartOutlinedIcon,
   },
+  {
+    title: 'GraphQL Mutations',
+    description: 'Explore the GraphQL API endpoints and test mutations.',
+    path: '/graphql-mutations',
+    actionLabel: 'View mutations',
+    icon: TableChartOutlinedIcon,
+  },
 ];
 
 const DashboardPage = () => {

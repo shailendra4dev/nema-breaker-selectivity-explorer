@@ -10,6 +10,9 @@ import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
 import SelectivityExplorerPage from '../pages/SelectivityExplorerPage/SelectivityExplorerPage';
 import SelectivityRecordsPage from '../pages/SelectivityRecordsPage/SelectivityRecordsPage';
 import { GraphQLDemoPage } from "../pages/GraphQLDemoPage/GraphQLDemoPage";
+import {
+  GraphQLMutationDemoPage,
+} from '../pages/GraphQLMutationDemoPage/GraphQLMutationDemoPage';
 
 export const router = createBrowserRouter([
   {
@@ -47,7 +50,10 @@ export const router = createBrowserRouter([
         element: <GraphQLDemoPage />,
       },
 
-
+      {
+        path: 'graphql-mutations',
+        element: <GraphQLMutationDemoPage />,
+      },
       {
         path: 'about',
         element: <AboutPage />,

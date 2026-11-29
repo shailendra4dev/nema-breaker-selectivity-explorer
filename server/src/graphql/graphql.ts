@@ -1,9 +1,7 @@
-import {
-  ApolloServer,
-} from '@apollo/server';
+import { ApolloServer } from '@apollo/server';
 
+import { resolvers } from './resolvers.js';
 import { typeDefs } from './schema/typeDefs.js';
-import { resolvers } from './resolvers/index.js';
 
 export const createApolloServer = () => {
   return new ApolloServer({

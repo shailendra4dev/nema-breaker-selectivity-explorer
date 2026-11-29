@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from '@apollo/client';
 
 export const GET_BREAKER_FAMILIES = gql`
   query GetBreakerFamilies {
@@ -7,6 +7,8 @@ export const GET_BREAKER_FAMILIES = gql`
       name
       description
       status
+      createdAt
+      updatedAt
     }
   }
 `;
