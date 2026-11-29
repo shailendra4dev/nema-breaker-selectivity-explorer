@@ -4,7 +4,7 @@ export const GET_BREAKERS = gql`
   query GetBreakers {
     breakers {
       id
-      breakerFamilyId
+      familyId
       catalogNumber
       ampereRating
       poles

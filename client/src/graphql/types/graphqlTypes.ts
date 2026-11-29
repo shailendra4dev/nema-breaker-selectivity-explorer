@@ -12,7 +12,7 @@ export interface GraphQLBreakerFamilySummary {
 
 export interface GraphQLBreaker {
   id: string;
-  breakerFamilyId: string;
+  familyId: string;
   catalogNumber: string;
   ampereRating: number;
   poles: number;

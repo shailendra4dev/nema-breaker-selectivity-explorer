@@ -11,7 +11,7 @@ export const typeDefs = `#graphql
 
   type Breaker {
     id: ID!
-    breakerFamilyId: ID!
+    familyId: ID!
     catalogNumber: String!
     ampereRating: Int!
     poles: Int!
