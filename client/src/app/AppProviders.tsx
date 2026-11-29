@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
 
 import { Provider } from 'react-redux';
+import { ApolloProvider } from "@apollo/client/react";
 
 import {
   QueryClientProvider,
@@ -13,6 +14,7 @@ import {
 
 import { store } from './store';
 import { queryClient } from './queryClient';
+import { apolloClient } from "../lib/apolloClient";
 import { theme } from './theme';
 
 const AppProviders = ({
@@ -20,6 +22,7 @@ const AppProviders = ({
 }: PropsWithChildren) => {
   return (
     <Provider store={store}>
+      <ApolloProvider client={apolloClient}>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider theme={theme}>
           <CssBaseline />
@@ -27,6 +30,7 @@ const AppProviders = ({
           {children}
         </ThemeProvider>
       </QueryClientProvider>
+      </ApolloProvider>
     </Provider>
   );
 };

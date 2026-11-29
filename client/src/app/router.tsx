@@ -9,6 +9,7 @@ import DashboardPage from '../pages/DashboardPage/DashboardPage';
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
 import SelectivityExplorerPage from '../pages/SelectivityExplorerPage/SelectivityExplorerPage';
 import SelectivityRecordsPage from '../pages/SelectivityRecordsPage/SelectivityRecordsPage';
+import { GraphQLDemoPage } from "../pages/GraphQLDemoPage/GraphQLDemoPage";
 
 export const router = createBrowserRouter([
   {
@@ -40,6 +41,12 @@ export const router = createBrowserRouter([
         path: 'selectivity-records',
         element: <SelectivityRecordsPage />,
       },
+
+      {
+        path: "graphql-demo",
+        element: <GraphQLDemoPage />,
+      },
+
 
       {
         path: 'about',

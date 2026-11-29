@@ -59,6 +59,13 @@ const dashboardCards: DashboardCard[] = [
     actionLabel: 'View records',
     icon: TableChartOutlinedIcon,
   },
+  {
+    title: 'GraphQL Demo',
+    description: 'Explore the GraphQL API endpoints and test queries.',
+    path: '/graphql-demo',
+    actionLabel: 'View demo',
+    icon: TableChartOutlinedIcon,
+  },
 ];
 
 const DashboardPage = () => {
